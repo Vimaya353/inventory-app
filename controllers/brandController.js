@@ -1,6 +1,8 @@
 const { body, validationResult } = require("express-validator");
 const db = require("../db/queries");
 
+
+
 const validateBrand = [
   body("name")
     .trim()
@@ -27,6 +29,7 @@ exports.brandDetail = async (req, res, next) => {
   const items = await db.getItemsByBrand(id);
   res.render("brands/show", { title: brand.name, brand, items });
 };
+
 
 
 exports.brandCreateGet = (req, res) => {
@@ -105,23 +108,5 @@ exports.brandDeletePost = async (req, res, next) => {
   if (!brand) return next();
 
   await db.deleteBrand(id); 
-};
-
-module.exports = {
-  getAllCategories,
-  getCategoryById,
-  getItemsByCategory,
-  insertCategory,
-  updateCategory,
-  categoryNameExists,
-  getAllItems,
-  getItemById,
-  insertItem,
-  updateItem,
-  getAllBrands,
-  getBrandById,
-  getItemsByBrand,
-  insertBrand,
-  updateBrand,
-  brandNameExists,
+  res.redirect("/brands");
 };
