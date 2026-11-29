@@ -11,9 +11,13 @@ app.use(express.urlencoded({extended:true}));
 app.use(express.static(path.join(__dirname,"public")));
 
 const categoryRouter = require("./routes/categoryRouter");
+const itemRouter = require("./routes/itemRouter");
+const brandRouter = require("./routes/brandRouter");
 
 app.get("/",(req,res) => res.redirect("/categories"));
 app.use("/categories",categoryRouter);
+app.use("/items", itemRouter);
+app.use("/brands", brandRouter);
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Listening on port ${PORT}`));
