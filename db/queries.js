@@ -55,10 +55,36 @@ async function getItemById(id) {
   return rows[0];
 }
 
+async function insertCategory(name, description) {
+  const { rows } = await pool.query(
+    "INSERT INTO categories (name, description) VALUES ($1, $2) RETURNING id",
+    [name, description]
+  );
+  return rows[0].id;
+}
+
+async function updateCategory(id, name, description) {
+  await pool.query(
+    "UPDATE categories SET name = $1, description = $2 WHERE id = $3",
+    [name, description, id]
+  );
+}
+
+async function categoryNameExists(name, excludeId = null) {
+  const { rows } = await pool.query(
+    "SELECT 1 FROM categories WHERE LOWER(name) = LOWER($1) AND id <> COALESCE($2, -1)",
+    [name, excludeId]
+  );
+  return rows.length > 0;
+}
+
 module.exports = {
   getAllCategories,
   getCategoryById,
   getItemsByCategory,
   getAllItems,
   getItemById,
+  insertCategory,
+  updateCategory,
+  categoryNameExists
 };
