@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+
+<h2>Brands</h2>
+<a href="/brands/new">+ New brand</a>
+
+<% if (brands.length === 0) { %>
+  <p>No brands yet.</p>
+<% } else { %>
+  <ul>
+    <% brands.forEach(brand => { %>
+      <li>
+        <a href="/brands/<%= brand.id %>"><%= brand.name %></a>
+        · <%= brand.country || "Unknown" %>
+        (<%= brand.item_count %> items)
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<%- include('../partials/footer') %>

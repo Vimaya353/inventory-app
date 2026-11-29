@@ -2,20 +2,21 @@ require("dotenv").config();
 const express = require("express");
 const path = require("node:path");
 
-const app = express();
-
-app.set("views",path.join(__dirname,"views"));
-app.set("view engine","ejs");
-
-app.use(express.urlencoded({extended:true}));
-app.use(express.static(path.join(__dirname,"public")));
-
 const categoryRouter = require("./routes/categoryRouter");
 const itemRouter = require("./routes/itemRouter");
 const brandRouter = require("./routes/brandRouter");
 
-app.get("/",(req,res) => res.redirect("/categories"));
-app.use("/categories",categoryRouter);
+const app = express();
+
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
+
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(path.join(__dirname, "public")));
+
+
+app.get("/", (req, res) => res.redirect("/categories"));
+app.use("/categories", categoryRouter);
 app.use("/items", itemRouter);
 app.use("/brands", brandRouter);
 
