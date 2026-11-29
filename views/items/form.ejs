@@ -46,6 +46,11 @@
     <% }) %>
   </select>
 
+  <% if (item.id) { %>
+    <label for="admin_password">Admin password</label>
+    <input id="admin_password" name="admin_password" type="password" required />
+  <% } %>
+
   <button type="submit">Save</button>
 </form>
 

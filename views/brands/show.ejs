@@ -25,6 +25,8 @@
 
 <form method="POST" action="/brands/<%= brand.id %>/delete"
       onsubmit="return confirm('Delete this brand? Its <%= items.length %> item(s) will be kept but will have no brand.');">
+  <label for="admin_password">Admin password</label>
+  <input id="admin_password" name="admin_password" type="password" required />
   <button type="submit">Delete brand</button>
 </form>
 
