@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+
+<h2>All Items</h2>
+<a href="/items/new">+ New item</a>
+
+<ul>
+  <% items.forEach(item => { %>
+    <li>
+      <a href="/items/<%= item.id %>"><%= item.name %></a>
+      — $<%= Number(item.price).toFixed(2) %>
+      · <%= item.category_name %>
+    </li>
+  <% }) %>
+</ul>
+
+<%- include('../partials/footer') %>

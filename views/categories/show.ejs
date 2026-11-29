@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+
+<h2><%= category.name %></h2>
+<p><%= category.description %></p>
+
+<h3>Items</h3>
+<% if (items.length === 0) { %>
+  <p>No items in this category yet.</p>
+<% } else { %>
+  <ul>
+    <% items.forEach(item => { %>
+      <li>
+        <a href="/items/<%= item.id %>"><%= item.name %></a>
+        — $<%= Number(item.price).toFixed(2) %>
+        (<%= item.quantity %> in stock)
+        <% if (item.brand_name) { %> · <%= item.brand_name %><% } %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<a href="/categories">← Back to categories</a>
+
+<%- include('../partials/footer') %>
