@@ -16,7 +16,7 @@ async function getCategoryById(id) {
     "SELECT * FROM categories WHERE id = $1",
     [id]
   );
-  return rows[0]; // undefined if not found
+  return rows[0]; 
 }
 
 async function getItemsByCategory(categoryId) {
@@ -78,6 +78,32 @@ async function categoryNameExists(name, excludeId = null) {
   return rows.length > 0;
 }
 
+async function getAllBrands() {
+  const { rows } = await pool.query("SELECT id, name FROM brands ORDER BY name");
+  return rows;
+}
+
+async function insertItem(name, description, price, quantity, categoryId, brandId) {
+  const { rows } = await pool.query(
+    `INSERT INTO items (name, description, price, quantity, category_id, brand_id)
+     VALUES ($1, $2, $3, $4, $5, $6)
+     RETURNING id`,
+    [name, description, price, quantity, categoryId, brandId]
+  );
+  return rows[0].id;
+}
+
+async function updateItem(id, name, description, price, quantity, categoryId, brandId) {
+  await pool.query(
+    `UPDATE items
+     SET name = $1, description = $2, price = $3, quantity = $4,
+         category_id = $5, brand_id = $6
+     WHERE id = $7`,
+    [name, description, price, quantity, categoryId, brandId, id]
+  );
+}
+
+
 module.exports = {
   getAllCategories,
   getCategoryById,
@@ -86,5 +112,8 @@ module.exports = {
   getItemById,
   insertCategory,
   updateCategory,
-  categoryNameExists
+  categoryNameExists,
+  getAllBrands,
+  insertItem,
+  updateItem
 };

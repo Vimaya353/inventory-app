@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+
+<h2><%= item.id ? "Edit" : "New" %> item</h2>
+
+<% if (errors.length) { %>
+  <ul class="errors">
+    <% errors.forEach(e => { %>
+      <li><%= e.msg %></li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<form method="POST" action="<%= item.id ? `/items/${item.id}/update` : '/items' %>">
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" required maxlength="150"
+         value="<%= item.name || '' %>" />
+
+  <label for="description">Description</label>
+  <textarea id="description" name="description" rows="4"><%= item.description || '' %></textarea>
+
+  <label for="price">Price ($)</label>
+  <input id="price" name="price" type="number" step="0.01" min="0" required
+         value="<%= item.price ?? '' %>" />
+
+  <label for="quantity">Quantity in stock</label>
+  <input id="quantity" name="quantity" type="number" step="1" min="0" required
+         value="<%= item.quantity ?? '' %>" />
+
+  <label for="category_id">Category</label>
+  <select id="category_id" name="category_id" required>
+    <option value="">Select a category</option>
+    <% categories.forEach(c => { %>
+      <option value="<%= c.id %>" <%= Number(item.category_id) === c.id ? "selected" : "" %>>
+        <%= c.name %>
+      </option>
+    <% }) %>
+  </select>
+
+  <label for="brand_id">Brand (optional)</label>
+  <select id="brand_id" name="brand_id">
+    <option value="">No brand</option>
+    <% brands.forEach(b => { %>
+      <option value="<%= b.id %>" <%= Number(item.brand_id) === b.id ? "selected" : "" %>>
+        <%= b.name %>
+      </option>
+    <% }) %>
+  </select>
+
+  <button type="submit">Save</button>
+</form>
+
+<a href="/items">Cancel</a>
+
+<%- include('../partials/footer') %>
