@@ -1,7 +1,10 @@
 <%- include('partials/header') %>
 
-<h2>Access denied</h2>
-<p>The admin password was missing or incorrect. Nothing was changed.</p>
-<p><a href="javascript:history.back()">← Go back</a></p>
+<div class="empty">
+  <p class="big-code">403</p>
+  <h2>Access denied</h2>
+  <p class="muted">The admin password was missing or incorrect. Nothing was changed.</p>
+  <a class="btn" href="javascript:history.back()">← Go back</a>
+</div>
 
 <%- include('partials/footer') %>

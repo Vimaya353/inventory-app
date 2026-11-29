@@ -1,28 +1,39 @@
 <%- include('../partials/header') %>
 
-<h2><%= item.name %></h2>
-<p><%= item.description %></p>
-
-<ul>
-  <li>Price: $<%= Number(item.price).toFixed(2) %></li>
-  <li>In stock: <%= item.quantity %></li>
-  <li>
-    Category:
-    <a href="/categories/<%= item.category_id %>"><%= item.category_name %></a>
-  </li>
-  <li>
-    Brand:
-    <% if (item.brand_id) { %>
-      <a href="/brands/<%= item.brand_id %>"><%= item.brand_name %></a>
-    <% } else { %>
-      None
-    <% } %>
-  </li>
-</ul>
-
-<p>
-  <a href="/items/<%= item.id %>/edit">Edit this item</a>
+<p class="crumbs">
+  <a href="/items">Items</a> /
+  <a href="/categories/<%= item.category_id %>"><%= item.category_name %></a>
 </p>
+
+<div class="page-head">
+  <h2><%= item.name %></h2>
+  <a class="btn btn-ghost" href="/items/<%= item.id %>/edit">Edit item</a>
+</div>
+
+<div class="detail">
+  <div class="detail-main">
+    <div class="price big">$<%= Number(item.price).toFixed(2) %></div>
+    <%- include('../partials/stock', { quantity: item.quantity }) %>
+    <p class="description"><%= item.description || "No description." %></p>
+  </div>
+
+  <dl class="facts">
+    <dt>Category</dt>
+    <dd><a href="/categories/<%= item.category_id %>"><%= item.category_name %></a></dd>
+
+    <dt>Brand</dt>
+    <dd>
+      <% if (item.brand_id) { %>
+        <a href="/brands/<%= item.brand_id %>"><%= item.brand_name %></a>
+      <% } else { %>
+        None
+      <% } %>
+    </dd>
+
+    <dt>Quantity</dt>
+    <dd><%= item.quantity %></dd>
+  </dl>
+</div>
 
 <form method="POST" action="/items/<%= item.id %>/delete"
       onsubmit="return confirm('Delete this item? This cannot be undone.');">
@@ -30,7 +41,5 @@
   <input id="admin_password" name="admin_password" type="password" required />
   <button type="submit">Delete item</button>
 </form>
-
-<p><a href="/items">← Back to items</a></p>
 
 <%- include('../partials/footer') %>

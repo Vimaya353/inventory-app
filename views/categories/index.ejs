@@ -1,16 +1,29 @@
 <%- include('../partials/header') %>
 
-<h2>Categories</h2>
-<a href="/categories/new">+ New category</a>
+<div class="page-head">
+  <div>
+    <h2>Categories</h2>
+    <p class="subtitle">Browse the store by product type.</p>
+  </div>
+  <a class="btn" href="/categories/new">+ New category</a>
+</div>
 
-<ul>
-  <% categories.forEach(category => { %>
-    <li>
-      <a href="/categories/<%= category.id %>"><%= category.name %></a>
-      (<%= category.item_count %> items)
-      <p><%= category.description %></p>
-    </li>
-  <% }) %>
-</ul>
+<% if (categories.length === 0) { %>
+  <div class="empty"><p>No categories yet.</p></div>
+<% } else { %>
+  <div class="card-grid">
+    <% categories.forEach(category => { %>
+      <a class="card" href="/categories/<%= category.id %>"
+         style="--hue: <%= (category.id * 47) % 360 %>">
+        <span class="avatar"><%= category.name.charAt(0).toUpperCase() %></span>
+        <h3><%= category.name %></h3>
+        <p class="muted"><%= category.description %></p>
+        <span class="pill">
+          <%= category.item_count %> <%= category.item_count === 1 ? "item" : "items" %>
+        </span>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
 
 <%- include('../partials/footer') %>

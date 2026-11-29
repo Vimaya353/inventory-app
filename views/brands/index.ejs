@@ -1,20 +1,29 @@
 <%- include('../partials/header') %>
 
-<h2>Brands</h2>
-<a href="/brands/new">+ New brand</a>
+<div class="page-head">
+  <div>
+    <h2>Brands</h2>
+    <p class="subtitle">The makers behind the instruments.</p>
+  </div>
+  <a class="btn" href="/brands/new">+ New brand</a>
+</div>
 
 <% if (brands.length === 0) { %>
-  <p>No brands yet.</p>
+  <div class="empty"><p>No brands yet.</p></div>
 <% } else { %>
-  <ul>
+  <div class="card-grid">
     <% brands.forEach(brand => { %>
-      <li>
-        <a href="/brands/<%= brand.id %>"><%= brand.name %></a>
-        · <%= brand.country || "Unknown" %>
-        (<%= brand.item_count %> items)
-      </li>
+      <a class="card" href="/brands/<%= brand.id %>"
+         style="--hue: <%= (brand.id * 61 + 120) % 360 %>">
+        <span class="avatar"><%= brand.name.charAt(0).toUpperCase() %></span>
+        <h3><%= brand.name %></h3>
+        <p class="muted"><%= brand.country || "Unknown country" %></p>
+        <span class="pill">
+          <%= brand.item_count %> <%= brand.item_count === 1 ? "item" : "items" %>
+        </span>
+      </a>
     <% }) %>
-  </ul>
+  </div>
 <% } %>
 
 <%- include('../partials/footer') %>

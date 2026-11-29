@@ -7,12 +7,15 @@
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <header>
-    <h1><a href="/">Music Store Inventory</a></h1>
-    <nav>
-      <a href="/categories">Categories</a>
-      <a href="/items">Items</a>
-      <a href="/brands">Brands</a>
-    </nav>
+  <% const p = locals.currentPath || ""; %>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="/"><span class="logo-mark">♪</span> Music Store</a>
+      <nav>
+        <a href="/categories" class="<%= p.startsWith('/categories') ? 'active' : '' %>">Categories</a>
+        <a href="/items" class="<%= p.startsWith('/items') ? 'active' : '' %>">Items</a>
+        <a href="/brands" class="<%= p.startsWith('/brands') ? 'active' : '' %>">Brands</a>
+      </nav>
+    </div>
   </header>
-  <main>
+  <main class="container">

@@ -4,29 +4,39 @@
   <p class="errors"><%= error %></p>
 <% } %>
 
-<h2><%= category.name %></h2>
-<p><%= category.description %></p>
+<p class="crumbs"><a href="/categories">Categories</a> / <%= category.name %></p>
 
-<p>
-  <a href="/categories/<%= category.id %>/edit">Edit this category</a>
-</p>
+<div class="page-head" style="--hue: <%= (category.id * 47) % 360 %>">
+  <div class="head-with-avatar">
+    <span class="avatar lg"><%= category.name.charAt(0).toUpperCase() %></span>
+    <div>
+      <h2><%= category.name %></h2>
+      <p class="subtitle"><%= category.description %></p>
+    </div>
+  </div>
+  <a class="btn btn-ghost" href="/categories/<%= category.id %>/edit">Edit category</a>
+</div>
 
-<h3>Items</h3>
-<a href="/items/new">+ New item</a>
+<div class="section-head">
+  <h3>Items</h3>
+  <a class="btn btn-sm" href="/items/new">+ New item</a>
+</div>
 
 <% if (items.length === 0) { %>
-  <p>No items in this category yet.</p>
+  <div class="empty"><p>No items in this category yet.</p></div>
 <% } else { %>
-  <ul>
+  <div class="card-grid">
     <% items.forEach(item => { %>
-      <li>
-        <a href="/items/<%= item.id %>"><%= item.name %></a>
-        — $<%= Number(item.price).toFixed(2) %>
-        (<%= item.quantity %> in stock)
-        <% if (item.brand_name) { %> · <%= item.brand_name %><% } %>
-      </li>
+      <a class="card" href="/items/<%= item.id %>">
+        <div class="card-top">
+          <span class="pill"><%= item.brand_name || "No brand" %></span>
+          <%- include('../partials/stock', { quantity: item.quantity }) %>
+        </div>
+        <h3><%= item.name %></h3>
+        <div class="price">$<%= Number(item.price).toFixed(2) %></div>
+      </a>
     <% }) %>
-  </ul>
+  </div>
 <% } %>
 
 <form method="POST" action="/categories/<%= category.id %>/delete"
@@ -35,7 +45,5 @@
   <input id="admin_password" name="admin_password" type="password" required />
   <button type="submit">Delete category</button>
 </form>
-
-<p><a href="/categories">← Back to categories</a></p>
 
 <%- include('../partials/footer') %>

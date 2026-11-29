@@ -1,16 +1,29 @@
 <%- include('../partials/header') %>
 
-<h2>All Items</h2>
-<a href="/items/new">+ New item</a>
+<div class="page-head">
+  <div>
+    <h2>All Items</h2>
+    <p class="subtitle">Everything currently in the store.</p>
+  </div>
+  <a class="btn" href="/items/new">+ New item</a>
+</div>
 
-<ul>
-  <% items.forEach(item => { %>
-    <li>
-      <a href="/items/<%= item.id %>"><%= item.name %></a>
-      — $<%= Number(item.price).toFixed(2) %>
-      · <%= item.category_name %>
-    </li>
-  <% }) %>
-</ul>
+<% if (items.length === 0) { %>
+  <div class="empty"><p>No items yet.</p></div>
+<% } else { %>
+  <div class="card-grid">
+    <% items.forEach(item => { %>
+      <a class="card" href="/items/<%= item.id %>">
+        <div class="card-top">
+          <span class="pill"><%= item.category_name %></span>
+          <%- include('../partials/stock', { quantity: item.quantity }) %>
+        </div>
+        <h3><%= item.name %></h3>
+        <p class="muted"><%= item.brand_name || "No brand" %></p>
+        <div class="price">$<%= Number(item.price).toFixed(2) %></div>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
 
 <%- include('../partials/footer') %>

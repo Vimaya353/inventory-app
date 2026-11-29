@@ -1,26 +1,37 @@
 <%- include('../partials/header') %>
 
-<h2><%= brand.name %></h2>
-<p>Country: <%= brand.country || "Unknown" %></p>
+<p class="crumbs"><a href="/brands">Brands</a> / <%= brand.name %></p>
 
-<p>
-  <a href="/brands/<%= brand.id %>/edit">Edit this brand</a>
-</p>
+<div class="page-head" style="--hue: <%= (brand.id * 61 + 120) % 360 %>">
+  <div class="head-with-avatar">
+    <span class="avatar lg"><%= brand.name.charAt(0).toUpperCase() %></span>
+    <div>
+      <h2><%= brand.name %></h2>
+      <p class="subtitle"><%= brand.country || "Unknown country" %></p>
+    </div>
+  </div>
+  <a class="btn btn-ghost" href="/brands/<%= brand.id %>/edit">Edit brand</a>
+</div>
 
-<h3>Items by this brand</h3>
+<div class="section-head">
+  <h3>Items by this brand</h3>
+</div>
+
 <% if (items.length === 0) { %>
-  <p>No items from this brand yet.</p>
+  <div class="empty"><p>No items from this brand yet.</p></div>
 <% } else { %>
-  <ul>
+  <div class="card-grid">
     <% items.forEach(item => { %>
-      <li>
-        <a href="/items/<%= item.id %>"><%= item.name %></a>
-        — $<%= Number(item.price).toFixed(2) %>
-        (<%= item.quantity %> in stock)
-        · <%= item.category_name %>
-      </li>
+      <a class="card" href="/items/<%= item.id %>">
+        <div class="card-top">
+          <span class="pill"><%= item.category_name %></span>
+          <%- include('../partials/stock', { quantity: item.quantity }) %>
+        </div>
+        <h3><%= item.name %></h3>
+        <div class="price">$<%= Number(item.price).toFixed(2) %></div>
+      </a>
     <% }) %>
-  </ul>
+  </div>
 <% } %>
 
 <form method="POST" action="/brands/<%= brand.id %>/delete"
@@ -29,7 +40,5 @@
   <input id="admin_password" name="admin_password" type="password" required />
   <button type="submit">Delete brand</button>
 </form>
-
-<p><a href="/brands">← Back to brands</a></p>
 
 <%- include('../partials/footer') %>
