@@ -79,7 +79,13 @@ async function categoryNameExists(name, excludeId = null) {
 }
 
 async function getAllBrands() {
-  const { rows } = await pool.query("SELECT id, name FROM brands ORDER BY name");
+  const { rows } = await pool.query(`
+    SELECT b.id, b.name, b.country, COUNT(i.id)::int AS item_count
+    FROM brands b
+    LEFT JOIN items i ON i.brand_id = b.id
+    GROUP BY b.id
+    ORDER BY b.name
+  `);
   return rows;
 }
 
