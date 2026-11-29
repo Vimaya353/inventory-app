@@ -103,6 +103,29 @@ async function updateItem(id, name, description, price, quantity, categoryId, br
   );
 }
 
+async function insertBrand(name, country) {
+  const { rows } = await pool.query(
+    "INSERT INTO brands (name, country) VALUES ($1, $2) RETURNING id",
+    [name, country]
+  );
+  return rows[0].id;
+}
+
+async function updateBrand(id, name, country) {
+  await pool.query(
+    "UPDATE brands SET name = $1, country = $2 WHERE id = $3",
+    [name, country, id]
+  );
+}
+
+async function brandNameExists(name, excludeId = null) {
+  const { rows } = await pool.query(
+    "SELECT 1 FROM brands WHERE LOWER(name) = LOWER($1) AND id <> COALESCE($2, -1)",
+    [name, excludeId]
+  );
+  return rows.length > 0;
+}
+
 
 module.exports = {
   getAllCategories,
@@ -115,5 +138,8 @@ module.exports = {
   categoryNameExists,
   getAllBrands,
   insertItem,
-  updateItem
+  updateItem,
+  insertBrand,
+  updateBrand,
+  brandNameExists
 };

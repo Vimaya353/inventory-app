@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+
+<h2><%= brand.id ? "Edit" : "New" %> brand</h2>
+
+<% if (errors.length) { %>
+  <ul class="errors">
+    <% errors.forEach(e => { %>
+      <li><%= e.msg %></li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<form method="POST" action="<%= brand.id ? `/brands/${brand.id}/update` : '/brands' %>">
+  <label for="name">Name</label>
+  <input id="name" name="name" type="text" required maxlength="100"
+         value="<%= brand.name || '' %>" />
+
+  <label for="country">Country (optional)</label>
+  <input id="country" name="country" type="text" maxlength="100"
+         value="<%= brand.country || '' %>" />
+
+  <button type="submit">Save</button>
+</form>
+
+<a href="/brands">Cancel</a>
+
+<%- include('../partials/footer') %>
