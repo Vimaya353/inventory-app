@@ -1,0 +1,33 @@
+<%- include('../partials/header') %>
+
+<h2><%= brand.name %></h2>
+<p>Country: <%= brand.country || "Unknown" %></p>
+
+<p>
+  <a href="/brands/<%= brand.id %>/edit">Edit this brand</a>
+</p>
+
+<h3>Items by this brand</h3>
+<% if (items.length === 0) { %>
+  <p>No items from this brand yet.</p>
+<% } else { %>
+  <ul>
+    <% items.forEach(item => { %>
+      <li>
+        <a href="/items/<%= item.id %>"><%= item.name %></a>
+        — $<%= Number(item.price).toFixed(2) %>
+        (<%= item.quantity %> in stock)
+        · <%= item.category_name %>
+      </li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<form method="POST" action="/brands/<%= brand.id %>/delete"
+      onsubmit="return confirm('Delete this brand? Its <%= items.length %> item(s) will be kept but will have no brand.');">
+  <button type="submit">Delete brand</button>
+</form>
+
+<p><a href="/brands">← Back to brands</a></p>
+
+<%- include('../partials/footer') %>

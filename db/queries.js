@@ -126,6 +126,18 @@ async function brandNameExists(name, excludeId = null) {
   return rows.length > 0;
 }
 
+async function deleteItem(id) {
+  await pool.query("DELETE FROM items WHERE id = $1", [id]);
+}
+
+async function deleteCategory(id) {
+  await pool.query("DELETE FROM categories WHERE id = $1", [id]);
+}
+
+async function deleteBrand(id) {
+  await pool.query("DELETE FROM brands WHERE id = $1", [id]);
+}
+
 
 module.exports = {
   getAllCategories,
@@ -141,5 +153,8 @@ module.exports = {
   updateItem,
   insertBrand,
   updateBrand,
-  brandNameExists
+  brandNameExists,
+  deleteItem,
+  deleteCategory,
+  deleteBrand
 };

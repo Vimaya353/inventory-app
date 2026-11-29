@@ -1,1 +1,34 @@
-<a href="/items/<%= item.id %>/edit">Edit this item</a>
+<%- include('../partials/header') %>
+
+<h2><%= item.name %></h2>
+<p><%= item.description %></p>
+
+<ul>
+  <li>Price: $<%= Number(item.price).toFixed(2) %></li>
+  <li>In stock: <%= item.quantity %></li>
+  <li>
+    Category:
+    <a href="/categories/<%= item.category_id %>"><%= item.category_name %></a>
+  </li>
+  <li>
+    Brand:
+    <% if (item.brand_id) { %>
+      <a href="/brands/<%= item.brand_id %>"><%= item.brand_name %></a>
+    <% } else { %>
+      None
+    <% } %>
+  </li>
+</ul>
+
+<p>
+  <a href="/items/<%= item.id %>/edit">Edit this item</a>
+</p>
+
+<form method="POST" action="/items/<%= item.id %>/delete"
+      onsubmit="return confirm('Delete this item? This cannot be undone.');">
+  <button type="submit">Delete item</button>
+</form>
+
+<p><a href="/items">← Back to items</a></p>
+
+<%- include('../partials/footer') %>

@@ -1,12 +1,19 @@
-
-<a href="/categories/<%= category.id %>/edit">Edit this category</a>
-
 <%- include('../partials/header') %>
+
+<% if (locals.error) { %>
+  <p class="errors"><%= error %></p>
+<% } %>
 
 <h2><%= category.name %></h2>
 <p><%= category.description %></p>
 
+<p>
+  <a href="/categories/<%= category.id %>/edit">Edit this category</a>
+</p>
+
 <h3>Items</h3>
+<a href="/items/new">+ New item</a>
+
 <% if (items.length === 0) { %>
   <p>No items in this category yet.</p>
 <% } else { %>
@@ -22,6 +29,11 @@
   </ul>
 <% } %>
 
-<a href="/categories">← Back to categories</a>
+<form method="POST" action="/categories/<%= category.id %>/delete"
+      onsubmit="return confirm('Delete this category? This cannot be undone.');">
+  <button type="submit">Delete category</button>
+</form>
+
+<p><a href="/categories">← Back to categories</a></p>
 
 <%- include('../partials/footer') %>

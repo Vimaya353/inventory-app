@@ -1,8 +1,6 @@
 const { body, validationResult } = require("express-validator");
 const db = require("../db/queries");
 
-
-
 const validateBrand = [
   body("name")
     .trim()
@@ -99,8 +97,15 @@ exports.brandUpdatePost = [
 
 
 
-exports.brandDeletePost = (req, res) =>
-  res.send(`TODO: delete brand ${req.params.id}`);
+exports.brandDeletePost = async (req, res, next) => {
+  const id = Number.parseInt(req.params.id, 10);
+  if (Number.isNaN(id)) return next();
+
+  const brand = await db.getBrandById(id);
+  if (!brand) return next();
+
+  await db.deleteBrand(id); 
+};
 
 module.exports = {
   getAllCategories,

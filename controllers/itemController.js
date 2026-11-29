@@ -105,5 +105,13 @@ exports.itemDetail = async (req, res, next) => {
   res.render("items/show", { title: item.name, item });
 };
 
+exports.itemDeletePost = async (req, res, next) => {
+  const id = Number.parseInt(req.params.id, 10);
+  if (Number.isNaN(id)) return next();
 
-exports.itemDeletePost = (req, res) => res.send(`TODO: delete item ${req.params.id}`);
+  const item = await db.getItemById(id);
+  if (!item) return next();
+
+  await db.deleteItem(id);
+  res.redirect(`/categories/${item.category_id}`);
+};

@@ -93,4 +93,23 @@ exports.categoryUpdatePost = [
 ];
 
 
-exports.categoryDeletePost = (req,res) => res.send("TODO: delete category");
+exports.categoryDeletePost = async (req, res, next) => {
+  const id = Number.parseInt(req.params.id, 10);
+  if (Number.isNaN(id)) return next();
+
+  const category = await db.getCategoryById(id);
+  if (!category) return next();
+
+  const items = await db.getItemsByCategory(id);
+  if (items.length > 0) {
+    return res.status(409).render("categories/show", {
+      title: category.name,
+      category,
+      items,
+      error: `Can't delete "${category.name}" while it still has ${items.length} item(s). Move or delete them first.`,
+    });
+  }
+
+  await db.deleteCategory(id);
+  res.redirect("/categories");
+};
