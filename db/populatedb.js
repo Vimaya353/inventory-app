@@ -63,16 +63,15 @@ INSERT INTO items (name,description,price,quantity,category_id,brand_id) VALUES
 `;
 
 async function main() {
-    console.log("Seeding...");
-    const client = new Client({
-        connectionString:process.env.DATABASE_URL,
-    });
-    await client.connect();
-    await client.query(SQL);
-    await client.end();
-    console.log("Done!");
-}
+  const url = process.env.DATABASE_URL;
+  console.log("Seeding database on host:", new URL(url).host);
 
+  const client = new Client({ connectionString: url });
+  await client.connect();
+  await client.query(SQL);
+  await client.end();
+  console.log("Done!");
+}
 main().catch((err) => {
     console.error(err);
     process.getMaxListeners(1);
